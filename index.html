@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="theme-color" content="#082F49" />
+  <meta name="robots" content="noindex" />
+  <title>Plongeons</title>
+  <!-- Relatif : fonctionne à la racine ou dans un sous-dossier (GitHub Pages). -->
+  <base href="./" />
+  <link href="_framework/dotnet.hb9fcrvg6e.js" rel="preload" as="script" fetchpriority="high" crossorigin="anonymous" integrity="sha256-7aRCcrxPB8EfywJ4YGlFHFqgvJEWHFspgbzN4PjnwVs=" />
+  <link rel="stylesheet" href="_content/Plongeons.UI/jeu.css" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="icon-192.png" />
+  <script type="importmap">{
+  "imports": {
+    "./_framework/dotnet.js": "./_framework/dotnet.hb9fcrvg6e.js",
+    "./_framework/dotnet.native.js": "./_framework/dotnet.native.816pn5h37b.js",
+    "./_framework/dotnet.runtime.js": "./_framework/dotnet.runtime.er77secmon.js"
+  },
+  "scopes": {},
+  "integrity": {
+    "./_framework/dotnet.hb9fcrvg6e.js": "sha256-7aRCcrxPB8EfywJ4YGlFHFqgvJEWHFspgbzN4PjnwVs=",
+    "./_framework/dotnet.js": "sha256-7aRCcrxPB8EfywJ4YGlFHFqgvJEWHFspgbzN4PjnwVs=",
+    "./_framework/dotnet.native.816pn5h37b.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.native.js": "sha256-zGXiJ+npZsYxD0d1nYlvAtdFWhib8BblrcthbR6YiSk=",
+    "./_framework/dotnet.runtime.er77secmon.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0=",
+    "./_framework/dotnet.runtime.js": "sha256-9gh2lBvX2GO80YcJjiqlkvTqf7geSLspIBdC3d43do0="
+  }
+}</script>
+</head>
+<body>
+  <div id="app"><p class="chargement">Chargement du jeu…</p></div>
+  <div id="blazor-error-ui" role="alert">Oups, un problème est survenu. <a href=".">Relancer le jeu</a></div>
+  <script src="_framework/blazor.webassembly.js"></script>
+  <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
+</body>
+</html>
