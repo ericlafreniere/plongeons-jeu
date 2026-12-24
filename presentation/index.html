@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#3FA9D8" />
+  <meta name="robots" content="noindex" />
+  <title>Plongeons, le jeu présenté aux parents</title>
+  <meta name="description" content="Un jeu gratuit pour pratiquer les tables de multiplication et les mots de la semaine." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Plongeons, le jeu présenté aux parents" />
+  <meta property="og:description" content="Un jeu gratuit pour pratiquer les tables de multiplication et les mots de la semaine." />
+  <meta property="og:url" content="https://ericlafreniere.github.io/plongeons-jeu/presentation/" />
+  <meta property="og:image" content="https://ericlafreniere.github.io/plongeons-jeu/presentation/apercu.jpg" />
+  <link rel="icon" type="image/png" href="../icon-192.png" />
+  <style>
+    @font-face { font-family: Atkinson; src: url(../_content/Plongeons.UI/atkinson_regular.ttf); font-weight: 400; font-display: swap; }
+    @font-face { font-family: Atkinson; src: url(../_content/Plongeons.UI/atkinson_bold.ttf); font-weight: 700; font-display: swap; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; font: 400 clamp(1.125rem, .95rem + .8vw, 1.6rem)/1.45 Atkinson, Verdana, sans-serif; color: #062C47; background: #0B4666; }
+    h1, h2, h3, p, ul { margin: 0; }
+    h1 { font-size: clamp(3.4rem, 10vw, 8.5rem); line-height: 1; }
+    h2 { font-size: clamp(2rem, 1.3rem + 2.9vw, 4rem); line-height: 1.1; }
+    h3 { font-size: 1.25em; line-height: 1.2; }
+    ul { padding-left: 1.2em; }
+    li + li { margin-top: .5em; }
+    img { display: block; max-width: 100%; height: auto; }
+    a:focus-visible, button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 9px #062C47; }
+
+    section { padding: clamp(3rem, 8vh, 6rem) max(1.25rem, env(safe-area-inset-left)); min-height: 100vh; min-height: 100svh; display: grid; align-items: center; }
+    .dans { width: 100%; max-width: 76rem; margin: 0 auto; display: grid; gap: clamp(1.75rem, 4vw, 4rem); align-items: center; }
+    .texte { display: grid; gap: 1.25em; align-content: center; }
+    .clair { background: #F1F9FC; }
+    .fonce { background: #0B4666; color: #F4FAFD; }
+    .jeu { color: #FFC933; font-weight: 700; }
+
+    .accueil { position: relative; overflow: hidden; background: #8ED8EE; align-items: start; }
+    .accueil > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 35%; }
+    .accueil > div { position: relative; margin-left: 43%; padding-top: 16vh; display: grid; gap: .8em; max-width: 34em; }
+    .accueil p { font-size: 1.15em; line-height: 1.35; }
+
+    .scene { position: relative; aspect-ratio: 10 / 7; border-radius: 1.5rem; overflow: hidden; background: #8ED8EE; }
+    .scene > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .boutons { display: flex; flex-wrap: wrap; gap: .75rem; }
+    .bouton { font: 700 1em/1.2 Atkinson, Verdana, sans-serif; color: #062C47; background: #FFC933; border: 0; border-radius: 1rem; padding: .85em 1.3em; min-height: 3.2rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; box-shadow: 0 .25rem 0 #B8860B; }
+    .bouton:active { transform: translateY(.2rem); box-shadow: 0 .05rem 0 #B8860B; }
+    .bouton.second { background: #0B4666; color: #fff; box-shadow: 0 .25rem 0 #062C47; }
+
+    .ecrans { display: flex; gap: clamp(.75rem, 2vw, 2rem); justify-content: center; align-items: flex-start; }
+    .ecrans img { width: 100%; max-width: 21rem; min-width: 0; flex: 0 1 auto; border-radius: clamp(1rem, 2.4vw, 1.9rem); }
+    .ecrans.deux img { width: calc(50% - .4rem); }
+    .astuce { background: #FFC933; padding: .8em 1em; border-radius: 1rem; }
+
+    .faits { display: grid; gap: 1.25rem; }
+    .faits div { background: #062C47; border-radius: 1.5rem; padding: 1.5em; display: grid; gap: .4em; align-content: start; }
+    .faits h3 { color: #FFC933; }
+
+    .fin { position: relative; }
+    .partage { display: none; }
+    .petit { font-size: .85em; }
+
+    @media (min-width: 52rem) {
+      .cote { grid-template-columns: 1fr 1fr; }
+      .cote.large { grid-template-columns: 5fr 7fr; }
+      .ecrans img, .ecrans.deux img { width: auto; max-height: 84vh; }
+      .faits { grid-template-columns: 1fr 1fr; }
+      .partage { display: grid; gap: 1rem; justify-items: center; text-align: center; }
+      .partage img { width: min(24rem, 100%); border-radius: 1.5rem; }
+    }
+    /* Téléphone en portrait : le plongeur en bas, le titre dans le ciel. */
+    @media (max-width: 51.99rem) and (orientation: portrait) {
+      .accueil > img { height: 56%; top: auto; bottom: 0; }
+      .accueil { background: #3FA9D8; }
+      .accueil > div { margin: 0; padding-top: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+<main>
+  <section class="accueil">
+    <img src="accueil.jpg" width="1920" height="1080" alt="Le plongeur du jeu, debout sur le tremplin au-dessus de la mer" />
+    <div>
+      <h1>Plongeons</h1>
+      <p>Un jeu pour pratiquer les tables de multiplication et les mots de la semaine</p>
+      <p><a class="bouton" href="#principe">Découvrir le jeu</a></p>
+    </div>
+  </section>
+
+  <section class="clair" id="principe">
+    <div class="dans cote">
+      <div class="texte">
+        <h2>Chaque réponse fait plonger le personnage</h2>
+        <p><b>Bonne réponse :</b> un saut périlleux et un beau plongeon.</p>
+        <p><b>Erreur :</b> un plat, une grosse éclaboussure, et il refait surface en saluant.</p>
+        <div class="boutons" id="essais" hidden>
+          <button type="button" class="bouton" data-reussi="1">Voir un plongeon</button>
+          <button type="button" class="bouton second" data-reussi="">Voir un plat</button>
+        </div>
+      </div>
+      <div class="scene" id="scene"><img src="plongeon.jpg" width="800" height="560" alt="Le plongeur fait un saut périlleux au-dessus de l’eau" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="fonce">
+    <div class="dans cote">
+      <div class="texte">
+        <p class="jeu">Jeu 1 : Multiple plongeons</p>
+        <h2>Les tables de multiplication, de&nbsp;1&nbsp;à&nbsp;12</h2>
+        <ul><li>Des séances de 10, 20 ou 30 questions</li><li>Seulement les tables choisies par le parent</li><li>Jamais deux fois de suite la même question</li></ul>
+      </div>
+      <div class="ecrans"><img src="question.jpg" width="720" height="1166" alt="Écran du jeu : 8 × 3 = ?, avec une case pour la réponse" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="fonce">
+    <div class="dans cote">
+      <div class="texte">
+        <p class="jeu">Jeu 2 : Vocabulaire</p>
+        <h2>La dictée des mots de la semaine</h2>
+        <ul><li>Le jeu dit le mot, l’enfant l’écrit</li><li>Les mots viennent de la liste de l’école</li><li>Une phrase peut accompagner un mot pour lever un doute</li></ul>
+        <p class="petit">La voix est celle de l’appareil. Sans voix française, un adulte peut lire les mots à l’enfant.</p>
+      </div>
+      <div class="ecrans"><img src="dictee.jpg" width="720" height="1166" alt="Écran du jeu : un bouton Écouter le mot et une case Écris le mot" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="clair">
+    <div class="dans cote large">
+      <div class="texte">
+        <h2>Se tromper fait partie du jeu</h2>
+        <ul><li>Essais illimités</li><li>Aucun chronomètre</li><li>À la fin, les multiplications manquées peuvent être rejouées</li></ul>
+      </div>
+      <div class="ecrans deux">
+        <img src="erreur.jpg" width="720" height="1166" alt="Écran du jeu après une erreur : Plouf ! Essaie encore." loading="lazy" />
+        <img src="fin.jpg" width="720" height="1166" alt="Écran de fin : 8 sur 10 réussies du premier coup, avec un bouton pour revoir les multiplications manquées" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="clair">
+    <div class="dans cote large">
+      <div class="texte">
+        <h2>Le parent prépare la partie</h2>
+        <ul><li>Il coche les tables à pratiquer</li><li>Il écrit les mots, un par ligne</li></ul>
+        <p class="astuce">Pour ouvrir ces écrans, gardez le doigt sur le bouton « Parent : maintenir appuyé ».</p>
+      </div>
+      <div class="ecrans deux">
+        <img src="reglages.jpg" width="720" height="1569" alt="Écran Réglages : tables de 6, 7 et 8 cochées, 10 questions" loading="lazy" />
+        <img src="liste.jpg" width="720" height="1166" alt="Écran Liste de la semaine : maison, jardin, fleur, vert, école" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="fonce">
+    <div class="dans">
+      <h2>Ce qu’un parent veut savoir</h2>
+      <div class="faits">
+        <div><h3>Gratuit</h3><p>Aucune publicité et aucun achat.</p></div>
+        <div><h3>Sans compte</h3><p>On ouvre la page et on joue.</p></div>
+        <div><h3>Discret</h3><p>Les mots et les réglages restent dans le navigateur de l’appareil.</p></div>
+        <div><h3>Sans Internet</h3><p>Après une première ouverture, le jeu peut se lancer hors ligne.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="clair fin">
+    <div class="dans cote">
+      <div class="texte">
+        <h2>À votre enfant de plonger !</h2>
+        <p>Le jeu s’ouvre dans le navigateur, sans rien installer.</p>
+        <p><a class="bouton" href="../">Jouer maintenant</a></p>
+      </div>
+      <div class="partage">
+        <img src="qr.png" width="984" height="984" alt="Code QR qui ouvre cette présentation" loading="lazy" />
+        <p>Scannez pour ouvrir cette page sur votre téléphone</p>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module">
+  // Vraie animation du jeu. Si elle ne se charge pas, l'image fixe reste en place.
+  const { creer } = await import('../_content/Plongeons.UI/plongeur.js');
+  const scene = document.getElementById('scene'), essais = document.getElementById('essais');
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', 'Animation du plongeur');
+  scene.append(canvas);
+  const plongeur = creer(canvas);
+  essais.hidden = false;
+  essais.addEventListener('click', e => {
+    const bouton = e.target.closest('button');
+    if (!bouton) return;
+    plongeur.plonger(bouton.dataset.reussi === '1');
+    scene.scrollIntoView({ block: 'nearest' });
+  });
+</script>
+</body>
+</html>
